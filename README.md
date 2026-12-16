@@ -8,6 +8,8 @@
 >
 > **使用声明**：仅供个人学习与技术研究。使用前请确认符合所在学校/平台规则，风险自负。
 
+**English**: A reference implementation of a zero-LLM "mastery" loop for Zhihuishu: blind-answer → submit → harvest the platform's official reference answers from the review page → build a local question bank → re-run until mastery is maxed out. It also demonstrates dispatching `isTrusted=true` clicks via Chrome DevTools Protocol (`Input.dispatchMouseEvent`) through a Fetch-interception bridge, to work around Element UI widgets that ignore synthetic DOM events. Page-specific and may break when the site changes.
+
 ## 与同类项目的区别
 
 GitHub 上已有 [Cooanyh/zhihuishu-zhangwodu](https://github.com/Cooanyh/zhihuishu-zhangwodu)、[17hwliao/zhihuishu](https://github.com/17hwliao/zhihuishu)、[jkll72/zhihuishu-review-memory](https://github.com/jkll72/zhihuishu-review-memory) 等掌握度类脚本，多以 AI 答题为主。本项目的差异：
@@ -57,6 +59,13 @@ config.example.env   配置模板
 - Chrome / Chromium，带远程调试端口（CDP，默认 9222）
 - [ScriptCat](https://docs.scriptcat.org/)（或 Tampermonkey）+ OCS 网课助手脚本（负责向 `/query` 取答案）
 - macOS 或 Linux；`curl`、`bash`
+
+## 一键安装脚本
+
+已装好 ScriptCat / Tampermonkey 的话，点击下面链接会直接弹出安装页（后端仍需按下文启动）：
+
+- [安装 主刷课脚本 zhs_mastery_v2](https://github.com/palebule/zhs-zero-llm-mastery/raw/main/userscripts/zhs_mastery_v2.user.js)
+- [安装 官方题库收录脚本 zhs_official_bank_collector](https://github.com/palebule/zhs-zero-llm-mastery/raw/main/userscripts/zhs_official_bank_collector.user.js)
 
 ## 快速开始
 
