@@ -99,6 +99,18 @@ OCS 侧：在 OCS 的题库配置里添加一个自定义题库，地址指向 `
 - **端口占用**：改 `ZHS_PORT` 并同步 `userscripts/*.user.js` 的 `ASK_BASE`。
 - 隐私：`data/`、`*.db`、日志、已抓取题库、`config.env` 均已 `.gitignore`，请勿提交。
 
+## 致谢 / 使用的第三方项目
+
+本项目是围绕以下项目的**配套胶水层**，不包含它们的源码，使用时请各自遵守其许可：
+
+- [OCS（ocsjs/ocsjs）](https://github.com/ocsjs/ocsjs) —— 网课助手脚本，负责读题并向本服务 `/query` 请求答案，并发出 `/ocs-script-actions` 动作请求（作者：OCS 团队）
+- [ScriptCat 脚本猫（scriptscat/scriptcat）](https://github.com/scriptscat/scriptcat) —— 用户脚本管理器，承载本仓库的 `.user.js`
+- [Flask](https://github.com/pallets/flask)、[websocket-client](https://github.com/websocket-client/websocket-client) —— 后端与 CDP 通信依赖
+- [Chrome DevTools Protocol](https://chromedevtools.github.io/devtools-protocol/) —— 动作桥使用的 `Fetch` / `Input` 域
+- 可选兜底：DeepSeek / 通义千问 API（默认不启用）
+
+本项目与智慧树及上述项目均无隶属关系。
+
 ## 许可
 
 MIT，见 [LICENSE](LICENSE)。

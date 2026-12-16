@@ -30,7 +30,7 @@ API_BASE = os.environ.get("DS_BASE", "https://api.deepseek.com")
 API_KEY = os.environ.get("DEEPSEEK_API_KEY", "")
 MODEL_TEXT = os.environ.get("DS_MODEL", "deepseek-chat")
 MODEL_VISION = os.environ.get("DS_MODEL_VISION", "deepseek-chat")
-# 2026-12-14 用户要求：OCS 题库里配一个「千问」题库，与 DeepSeek官方 并存（不删旧的）。
+# 2026-12-14 OCS 题库里配一个「千问」题库，与 DeepSeek官方 并存（不删旧的）。
 # QWEN_* 三个环境变量不设时全部回落到 DeepSeek 的配置，行为与原来完全一致。
 QWEN_BASE = os.environ.get("QWEN_BASE", "")
 QWEN_KEY = os.environ.get("QWEN_KEY", "")
@@ -1121,11 +1121,11 @@ def query():
     # 默认引擎可用环境变量 ANSWER_ENGINE 覆盖；OCS 端不传 engine 时生效
     # 默认引擎 local = 纯本地官方题库（零大模型）。需要 LLM 兜底时设 ANSWER_ENGINE=deepseek|qwen 并配 API Key。
     engine = str(g("engine") or os.environ.get("ANSWER_ENGINE") or "local").lower()
-    # 2026-12-14 用户要求：OCS 题库配置里加一个「千问」题库（走本机 5100，engine=qwen），
+    # 2026-12-14 OCS 题库配置里加一个「千问」题库（走本机 5100，engine=qwen），
     # 与「DeepSeek官方」并存；不删旧题库。DS_ONLY 仍然生效，只放行 engine=qwen。
     if engine in ("qwen", "qianwen", "qw"):
         engine = "qwen"
-    # 2026-12-11 用户要求：只用 DeepSeek，豆包通道整体停用。
+    # 2026-12-11 只用 DeepSeek，豆包通道整体停用。
     # 即使请求里强塞 engine=doubao 也强制回落 deepseek（豆包代码保留未删）。
     DS_ONLY = os.environ.get("ANSWER_DS_ONLY", "1") == "1"
     if DS_ONLY and engine not in ("deepseek", "qwen", "local"):
@@ -1133,7 +1133,7 @@ def query():
         engine = "deepseek"
 
     _imgs_for_key = parse_field(images)
-    # 2026-12-15：用户要求「只用全部题的本地题库重刷」——环境变量 ANSWER_BANK_ONLY=1 时，
+    # 2026-12-15：要求「只用全部题的本地题库重刷」——环境变量 ANSWER_BANK_ONLY=1 时，
     # 任何 engine 都只查课程题库：命中返回官方答案，未命中返回空（不读缓存、不走 AI）。
     # 不改 OCS 里 千问 / DeepSeek官方 的配置条目，只切换 5100 的回答来源。
     _course_filter = str(g("course") or "").strip() or None
@@ -1153,7 +1153,7 @@ def query():
         return jsonify({"code": 0,
                         "data": {"question": title, "answer": _la or "", "_key": _lkey},
                         "msg": "bank-local" if _la else "bank-miss"})
-    # 2026-12-15 用户要求大模型题库与本地题库彻底分开：
+    # 2026-12-15 要求大模型题库与本地题库彻底分开：
     # local 已在上面只查 course_bank 并返回；到这里是 AI 引擎（qwen/deepseek），
     # 不再读 course_bank、也不读 qa4 缓存，直接问大模型。
     _bank_ans = None
@@ -1232,7 +1232,7 @@ def query():
             log("ERR " + str(e)[:200])
             return jsonify({"code": 0, "msg": "AI错误:" + str(e)[:120]})
     log("ANS %s (%s)" % ((ans or "")[:30], src))
-    # _key = 题目标识，供 OCS 判错后回写 /mark 清理脏缓存（用户要求：判错必须清缓存重答）
+    # _key = 题目标识，供 OCS 判错后回写 /mark 清理脏缓存（判错必须清缓存重答）
     _key = key_of(title, options, _imgs_for_key)
     record_recent(_key, title, options, qtype, ans or "", src)
     return jsonify({"code": 0, "data": {"question": title, "answer": ans or "",
