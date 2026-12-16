@@ -2,7 +2,22 @@
 
 智慧树「知识点掌握度」刷题辅助：**零大模型**闭环 —— 用平台解析页公布的**官方参考答案**自建本地题库，下一轮直接命中，逐轮把掌握度拉满。
 
-> 仅供个人学习与技术研究。使用前请确认符合你所在学校/平台的规则，风险自负。
+> **定位**：这是一份「智慧树掌握度 → 官方答案收录 → 本地题库复刷」闭环的**技术实现参考**，以及「CDP 可信点击（`isTrusted=true`）绕过 Element UI 对合成事件无响应」的**可复用示例**；不是通用刷课工具。
+>
+> **稳定性提示**：脚本强依赖 `ai-smart-course-student-pro.zhihuishu.com` 当前的 DOM 结构，平台改版随时可能失效，不保证长期可用；欢迎 PR 适配。
+>
+> **使用声明**：仅供个人学习与技术研究。使用前请确认符合所在学校/平台规则，风险自负。
+
+## 与同类项目的区别
+
+GitHub 上已有 [Cooanyh/zhihuishu-zhangwodu](https://github.com/Cooanyh/zhihuishu-zhangwodu)、[17hwliao/zhihuishu](https://github.com/17hwliao/zhihuishu)、[jkll72/zhihuishu-review-memory](https://github.com/jkll72/zhihuishu-review-memory) 等掌握度类脚本，多以 AI 答题为主。本项目的差异：
+
+| | 常见做法 | 本项目 |
+|---|---|---|
+| 答案来源 | 调用大模型作答 | 解析页**官方参考答案**自建题库，零 LLM 费用 |
+| 点击方式 | 页面内合成事件 | CDP `Input.dispatchMouseEvent` 可信点击 |
+| 数据沉淀 | 浏览器本地缓存 | 本地 SQLite 题库 + 定稿 JSON，可跨会话复用 |
+| 形态 | 单个油猴脚本 | 脚本 + 后端 + 动作桥（部署门槛更高） |
 
 ## 原理
 
