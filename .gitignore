@@ -1,0 +1,27 @@
+# 运行期数据 / 个人数据
+data/
+*.db
+*.sqlite*
+recent_queries.jsonl
+query_reqs.jsonl
+course_status.json
+course_done_notice.txt
+*.log
+*.pid
+*_题库*.json
+*_official.json
+banks/
+# 密钥与本机配置
+config.env
+.env
+.env.*
+!config.example.env
+*.key
+# Python / 编辑器
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+.idea/
+.vscode/
